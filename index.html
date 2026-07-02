@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ube Study Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===== HEADER ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-blob"></span>
+      <h1>Ube Study Planner</h1>
+    </div>
+
+    <p class="quote" id="quote">Loading a little pep talk&hellip;</p>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle light / dark">
+      <span id="themeIcon">🌙</span>
+    </button>
+  </header>
+
+  <main class="grid">
+
+    <!-- ===== TASKS PANEL ===== -->
+    <section class="panel tasks-panel">
+      <div class="panel-head">
+        <h2>Today's Tasks</h2>
+        <span class="pill" id="taskCount">0 tasks</span>
+      </div>
+
+      <div class="task-box">
+        <input type="text" id="taskInput" placeholder="What are you studying today?" maxlength="80">
+        <button class="btn-add" id="addBtn" aria-label="Add task">Add</button>
+      </div>
+
+      <ul id="taskList" class="task-list"></ul>
+
+      <p class="empty-state" id="emptyState">Nothing here yet — add your first task above ✨</p>
+
+      <div class="progress-wrap">
+        <div class="progress-labels">
+          <span>Progress</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== POMODORO PANEL ===== -->
+    <section class="panel timer-panel">
+      <div class="panel-head">
+        <h2>Focus Timer</h2>
+        <span class="pill" id="modePill">Study</span>
+      </div>
+
+      <!-- Ube-chan, the study buddy -->
+      <div class="ube-stage" id="ubeStage">
+        <div class="ube-shadow"></div>
+        <div class="ube-char" id="ubeChar">
+          <div class="ube-leaf leaf-left"></div>
+          <div class="ube-leaf leaf-right"></div>
+          <div class="ube-body">
+            <div class="ube-blush blush-left"></div>
+            <div class="ube-blush blush-right"></div>
+            <div class="ube-eye eye-left"></div>
+            <div class="ube-eye eye-right"></div>
+            <div class="ube-mouth"></div>
+            <div class="ube-pencil" id="ubePencil">✏️</div>
+            <div class="ube-zzz" id="ubeZzz">z z z</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timer-display" id="timerDisplay">25:00</div>
+
+      <div class="timer-controls">
+        <button class="btn-primary" id="startPauseBtn">Start</button>
+        <button class="btn-ghost" id="resetBtn">Reset</button>
+      </div>
+
+      <div class="session-dots" id="sessionDots" aria-label="Pomodoro sessions completed"></div>
+
+      <div class="devops-tag" title="How this project ships">
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <p>Built with HTML, CSS &amp; JavaScript &middot; CI/CD via Jenkins</p>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
